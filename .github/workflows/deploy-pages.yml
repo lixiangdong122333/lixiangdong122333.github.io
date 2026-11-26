@@ -30,10 +30,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: |
-          node --version
-          npm --version
-          npm ci || { echo "--- NPM DEBUG LOG ---"; cat /home/runner/.npm/_logs/*-debug-0.log | tail -60; exit 1; }
+        run: npm ci
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
