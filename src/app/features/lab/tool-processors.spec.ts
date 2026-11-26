@@ -23,6 +23,7 @@ describe('tool registry', () => {
   it('has unique paths and valid select defaults', () => {
     expect(new Set(LAB_TOOLS.map((tool) => tool.id)).size).toBe(LAB_TOOLS.length);
     for (const tool of LAB_TOOLS) {
+      if (tool.kind !== 'text') continue;
       for (const field of tool.fields.filter((field) => field.type === 'select')) {
         expect(field.options?.some((option) => option.value === field.value)).toBe(true);
       }

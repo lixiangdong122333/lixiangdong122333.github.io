@@ -23,6 +23,7 @@ import { ToolPreferences } from './tool-preferences';
 import { ToolSearch } from './tool-search';
 import { ToolWorkspace } from './tool-workspace';
 import { ToolTile } from './tool-tile';
+import { FileConverter } from './convert/file-converter-tool';
 
 @Component({
   selector: 'app-lab-page',
@@ -36,6 +37,7 @@ import { ToolTile } from './tool-tile';
     ToolSearch,
     ToolWorkspace,
     ToolTile,
+    FileConverter,
   ],
   templateUrl: './lab-page.html',
 })

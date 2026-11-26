@@ -1,5 +1,5 @@
 import type { IconName } from '../../shared/icon/icon';
-import type { LabTool, ToolCategory, ToolField } from './tool-model';
+import type { LabFileTool, LabTool, ToolCategory, ToolField } from './tool-model';
 export type ToolProcessorName =
   | 'base64'
   | 'color'
@@ -16,7 +16,7 @@ export type ToolProcessorName =
   | 'url'
   | 'uuid'
   | 'wordCount';
-type ToolDefinition = Omit<LabTool, 'process'> & { processor: ToolProcessorName };
+type ToolDefinition = Omit<LabTool, 'process' | 'kind'> & { processor: ToolProcessorName };
 
 const field = (
   key: string,
@@ -36,6 +36,12 @@ export const TOOL_CATEGORIES: {
   { id: 'Time', label: '时间', description: '时间戳与时区计算', icon: 'clock' },
   { id: 'Developer', label: '开发', description: '开发辅助与调试工具', icon: 'terminal' },
   { id: 'Design', label: '设计', description: '颜色与可访问性检查', icon: 'palette' },
+  {
+    id: 'Convert',
+    label: '转换',
+    description: '文件转 HTML 与打印为 PDF',
+    icon: 'file-text',
+  },
 ];
 const base = (
   id: string,
@@ -303,5 +309,55 @@ export const TOOL_DEFINITIONS: ToolDefinition[] = [
     [field('input', '颜色值', 'text', '#10b981')],
     [{ id: 'process', label: '转换' }],
     ['color', 'hex', 'rgb', 'hsl'],
+  ),
+];
+
+const fileTool = (
+  id: string,
+  name: string,
+  nameZh: string,
+  description: string,
+  icon: IconName,
+  fileMode: LabFileTool['fileMode'],
+  keywords: string[],
+  about: string,
+  related: string[],
+): LabFileTool => ({
+  id,
+  name,
+  nameZh,
+  description,
+  category: 'Convert',
+  icon,
+  keywords,
+  featured: true,
+  about,
+  related,
+  kind: 'file',
+  fileMode,
+});
+
+export const FILE_TOOL_DEFINITIONS: LabFileTool[] = [
+  fileTool(
+    'convert-html',
+    'Anything to HTML',
+    '万物转 HTML',
+    '把 Markdown、Word、Excel、CSV、JSON、PDF 等文件在浏览器本地转换成 HTML 文件。',
+    'file-text',
+    'to-html',
+    ['convert', 'html', '文件', '转换', 'pdf', 'docx', 'xlsx', 'markdown', 'csv', '导出'],
+    '支持 Markdown（marked）、Word docx（mammoth）、Excel xlsx（ExcelJS）、CSV/TSV（PapaParse）、JSON、文本与代码、HTML、图片、PDF 文本提取（pdf.js）。不支持的格式（如老版 .doc、.pptx）会给出明确提示。数据只在浏览器本地处理。',
+    ['convert-pdf'],
+  ),
+  fileTool(
+    'convert-pdf',
+    'Anything to PDF',
+    '万物转 PDF',
+    '把常见文件转换后经浏览器打印为 PDF，矢量文字、中文无障碍，全程本地完成。',
+    'printer',
+    'to-pdf',
+    ['convert', 'pdf', '打印', '文件', '转换', 'docx', 'xlsx', 'markdown', '导出'],
+    '先把文件转换成排版良好的 HTML，再通过浏览器原生打印生成 PDF：文字保持矢量、中文直接可用、无需嵌入字体。点击打印后在系统对话框中选择「另存为 PDF」即可。支持与「万物转 HTML」相同的格式集合。数据只在浏览器本地处理。',
+    ['convert-html'],
   ),
 ];

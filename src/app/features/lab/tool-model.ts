@@ -1,6 +1,6 @@
 import type { IconName } from '../../shared/icon/icon';
 
-export type ToolCategory = 'Data' | 'Text' | 'Encode' | 'Time' | 'Developer' | 'Design';
+export type ToolCategory = 'Data' | 'Text' | 'Encode' | 'Time' | 'Developer' | 'Design' | 'Convert';
 export interface ToolField {
   key: string;
   label: string;
@@ -22,7 +22,7 @@ export type ToolProcessor = (
   values: Readonly<Record<string, string>>,
   action: string,
 ) => ToolResult | Promise<ToolResult>;
-export interface LabTool {
+export interface LabToolBase {
   id: string;
   name: string;
   nameZh: string;
@@ -31,9 +31,21 @@ export interface LabTool {
   icon: IconName;
   keywords: string[];
   featured?: boolean;
-  fields: ToolField[];
-  actions: { id: string; label: string }[];
   about: string;
   related: string[];
+}
+export interface LabTool extends LabToolBase {
+  kind: 'text';
+  fields: ToolField[];
+  actions: { id: string; label: string }[];
   process: ToolProcessor;
 }
+
+export type FileToolMode = 'to-html' | 'to-pdf';
+
+export interface LabFileTool extends LabToolBase {
+  kind: 'file';
+  fileMode: FileToolMode;
+}
+
+export type AnyLabTool = LabTool | LabFileTool;

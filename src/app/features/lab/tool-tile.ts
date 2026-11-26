@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../../shared/icon/icon';
-import type { LabTool } from './tool-model';
+import type { AnyLabTool } from './tool-model';
 
 @Component({
   selector: 'app-tool-tile',
@@ -32,5 +32,5 @@ import type { LabTool } from './tool-model';
   `,
 })
 export class ToolTile {
-  readonly tool = input.required<LabTool>();
+  readonly tool = input.required<AnyLabTool>();
 }

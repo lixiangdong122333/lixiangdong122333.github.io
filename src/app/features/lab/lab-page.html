@@ -46,7 +46,11 @@
         </div>
         <p class="mt-4 text-base text-slate-600 dark:text-zinc-400">{{ tool.description }}</p>
       </header>
-      <app-tool-workspace [tool]="tool" />
+      @if (tool.kind === 'text') {
+        <app-tool-workspace [tool]="tool" />
+      } @else {
+        <app-file-converter [tool]="tool" />
+      }
       <p class="mt-6 text-sm leading-6 text-slate-600 dark:text-zinc-400">
         {{ tool.about }} 数据只在浏览器本地处理。
       </p>
